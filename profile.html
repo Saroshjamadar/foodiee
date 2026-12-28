@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #333;
+        }
+
+        header {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6633;
+        }
+
+        .logo span {
+            color: #333;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .back:hover {
+            color: #ff6633;
+        }
+
+        .main {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 28px;
+        }
+
+        .title span {
+            color: #ff6633;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            margin: auto;
+            border-radius: 50%;
+            background-color: #fff0e8;
+            border: 4px solid #ff6633;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+        }
+
+        .name {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 24px;
+        }
+
+        .foodie {
+            color: #ff6633;
+        }
+
+        .info {
+            margin-top: 25px;
+        }
+
+        .row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .row strong {
+            width: 90px;
+            color: #555;
+            flex-shrink: 0;
+        }
+
+        .row span {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .edit-form {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #ff6633;
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .avatar-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .avatar-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #fff0e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .avatar-option.selected {
+            border-color: #ff6633;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .edit,
+        .save,
+        .cancel,
+        .logout {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .edit {
+            width: 50%;
+            background-color: #eee;
+            color: #333;
+        }
+
+        .save {
+            width: 50%;
+            background-color: #ff6633;
+            color: white;
+        }
+
+        .cancel {
+            width: 50%;
+            background-color: #eee;
+        }
+
+        .logout {
+            width: 100%;
+            margin-top: 10px;
+            background-color: #f5f5f5;
+        }
+
+        .message {
+            display: none;
+            text-align: center;
+            color: #218838;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        @media(max-width:600px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+            .profile-card {
+                padding: 25px 20px;
+            }
+
+            .row {
+                font-size: 14px;
+            }
+
+            .row strong {
+                width: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🍴 <span>Foodie</span>
+        </div>
+
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <main class="main">
+
+        <div class="profile-card">
+
+            <div class="title">
+                <h1>My <span>Profile</span></h1>
+            </div>
+
+
+            <!-- Profile Display -->
+
+            <div id="profileView">
+
+                <div class="avatar" id="profileAvatar">
+                    👨‍🍳
+                </div>
+
+                <h2 class="name">
+                    <span class="foodie" id="profileName">
+                        Foodie User
+                    </span>
+                </h2>
+
+                <div class="info">
+
+                    <div class="row">
+                        <strong>Email:</strong>
+                        <span id="profileEmail"></span>
+                    </div>
+
+                    <div class="row">
+                        <strong>Phone:</strong>
+                        <span id="profilePhone"></span>
+                    </div>
+
+                    <div class="row">
+                        <strong>Location:</strong>
+                        <span id="profileLocation"></span>
+                    </div>
+
+                    <div class="row">
+                        <strong>Gender:</strong>
+                        <span id="profileGender"></span>
+                    </div>
+
+                    <div class="row">
+                        <strong>Address:</strong>
+                        <span id="profileAddress"></span>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button class="edit" onclick="editProfile()">
+                        Edit Profile
+                    </button>
+
+                    <button class="save" onclick="saveProfile()">
+                        Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Edit Form -->
+
+            <div class="edit-form" id="editForm">
+
+                <div class="group">
+
+                    <label>Name</label>
+
+                    <input type="text" id="editName">
+
+                </div>
+
+
+                <div class="group">
+
+                    <label>Email</label>
+
+                    <input type="email" id="editEmail">
+
+                </div>
+
+
+                <div class="group">
+
+                    <label>Phone No.</label>
+
+                    <input type="tel" id="editPhone">
+
+                </div>
+
+
+                <div class="group">
+
+                    <label>Location</label>
+
+                    <input type="text" id="editLocation">
+
+                </div>
+
+
+                <div class="group">
+
+                    <label>Address</label>
+
+                    <textarea id="editAddress"></textarea>
+
+                </div>
+
+
+                <div class="group">
+
+                    <label>Choose Avatar</label>
+
+                    <div class="avatar-list">
+
+                        <div class="avatar-option"
+                            onclick="chooseAvatar(this)">
+                            👨‍🍳
+                        </div>
+
+                        <div class="avatar-option"
+                            onclick="chooseAvatar(this)">
+                            👨‍🍔
+                        </div>
+
+                        <div class="avatar-option"
+                            onclick="chooseAvatar(this)">
+                            🧑‍🍳
+                        </div>
+
+                        <div class="avatar-option"
+                            onclick="chooseAvatar(this)">
+                            👩‍🍳
+                        </div>
+
+                        <div class="avatar-option"
+                            onclick="chooseAvatar(this)">
+                            👩‍🍔
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button class="cancel" onclick="cancelEdit()">
+                        Cancel
+                    </button>
+
+                    <button class="save" onclick="updateProfile()">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="message" id="message">
+                Profile saved successfully!
+            </div>
+
+
+            <button class="logout" onclick="logout()">
+                Log Out
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        let user = localStorage.getItem("foodieUser");
+
+        if (user == null) {
+
+            alert("Please register or login first.");
+
+            window.location.href = "login.html";
+
+        } else {
+
+            user = JSON.parse(user);
+
+            showProfile();
+
+        }
+
+
+        function showProfile() {
+
+            document.getElementById("profileName").innerText =
+                user.name;
+
+            document.getElementById("profileEmail").innerText =
+                user.email;
+
+            document.getElementById("profilePhone").innerText =
+                user.phone;
+
+            document.getElementById("profileLocation").innerText =
+                user.location;
+
+            document.getElementById("profileGender").innerText =
+                user.gender;
+
+            document.getElementById("profileAddress").innerText =
+                user.address;
+
+            document.getElementById("profileAvatar").innerText =
+                user.avatar;
+        }
+
+
+        function editProfile() {
+
+            document.getElementById("profileView").style.display =
+                "none";
+
+            document.getElementById("editForm").style.display =
+                "block";
+
+            document.getElementById("editName").value =
+                user.name;
+
+            document.getElementById("editEmail").value =
+                user.email;
+
+            document.getElementById("editPhone").value =
+                user.phone;
+
+            document.getElementById("editLocation").value =
+                user.location;
+
+            document.getElementById("editAddress").value =
+                user.address;
+
+            document.querySelectorAll(".avatar-option").forEach(
+                function(item) {
+
+                    item.classList.remove("selected");
+
+                    if (item.innerText.trim() == user.avatar) {
+                        item.classList.add("selected");
+                    }
+
+                }
+            );
+        }
+
+
+        let newAvatar = "";
+
+
+        function chooseAvatar(avatar) {
+
+            document.querySelectorAll(".avatar-option").forEach(
+                function(item) {
+                    item.classList.remove("selected");
+                }
+            );
+
+            avatar.classList.add("selected");
+
+            newAvatar = avatar.innerText.trim();
+        }
+
+
+        function updateProfile() {
+
+            user.name =
+                document.getElementById("editName").value;
+
+            user.email =
+                document.getElementById("editEmail").value;
+
+            user.phone =
+                document.getElementById("editPhone").value;
+
+            user.location =
+                document.getElementById("editLocation").value;
+
+            user.address =
+                document.getElementById("editAddress").value;
+
+            if (newAvatar != "") {
+                user.avatar = newAvatar;
+            }
+
+            localStorage.setItem(
+                "foodieUser",
+                JSON.stringify(user)
+            );
+
+            showProfile();
+
+            document.getElementById("editForm").style.display =
+                "none";
+
+            document.getElementById("profileView").style.display =
+                "block";
+
+            document.getElementById("message").style.display =
+                "block";
+
+            setTimeout(function() {
+
+                document.getElementById("message").style.display =
+                    "none";
+
+            }, 2000);
+        }
+
+
+        function cancelEdit() {
+
+            document.getElementById("editForm").style.display =
+                "none";
+
+            document.getElementById("profileView").style.display =
+                "block";
+
+            newAvatar = "";
+        }
+
+
+        function saveProfile() {
+
+            localStorage.setItem(
+                "foodieUser",
+                JSON.stringify(user)
+            );
+
+            document.getElementById("message").style.display =
+                "block";
+
+            setTimeout(function() {
+
+                document.getElementById("message").style.display =
+                    "none";
+
+            }, 2000);
+        }
+
+
+        function logout() {
+
+            window.location.href = "login.html";
+        }
+
+    </script>
+
+</body>
+</html>

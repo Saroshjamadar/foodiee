@@ -1,0 +1,1127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Products</title>
+
+    
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #333;
+        }
+
+
+        
+
+        header {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            font-size: 28px;
+            color: #ff6b35;
+        }
+
+        .logo h2 {
+            color: #333;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons a {
+            color: #333;
+            font-size: 19px;
+            text-decoration: none;
+        }
+
+        .nav-icons a:hover {
+            color: #ff6b35;
+        }
+
+
+
+
+        .page-title {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .page-title h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .page-title h1 span {
+            color: #ff6b35;
+        }
+
+        .page-title p {
+            color: #777;
+        }
+
+
+        
+
+        .product-section {
+            padding: 30px 7%;
+        }
+
+        .category-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .category-title span {
+            color: #ff6b35;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 55px;
+        }
+
+
+        
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #ff6b35 !important;
+            font-size: 19px !important;
+            font-weight: bold;
+        }
+
+
+        
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .cart-btn,
+        .buy-btn {
+            border: none;
+            padding: 10px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .cart-btn {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .buy-btn {
+            background: #333;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background: #e85a25;
+        }
+
+        .buy-btn:hover {
+            background: #555;
+        }
+
+
+        
+
+        .view-cart {
+            text-align: center;
+            padding: 20px 20px 60px;
+        }
+
+        .view-cart a {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 7px;
+            font-size: 17px;
+        }
+
+        .view-cart a:hover {
+            background: #e85a25;
+        }
+
+
+                             
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer h2 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #ccc;
+        }
+
+
+
+
+        @media (max-width: 1000px) {
+
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                display: none;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-section {
+                padding: 25px 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+
+
+    <header>
+
+        <div class="logo">
+
+            <span>
+                <i class="fa-solid fa-utensils"></i>
+            </span>
+
+            <h2>Foodie</h2>
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="products.html">Products</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+
+        <div class="nav-icons">
+
+            <a href="#">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-heart"></i>
+            </a>                         
+
+            <a href="cart.html">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    
+
+    <section class="page-title">
+
+        <h1>
+            Our <span>Products</span>
+        </h1>
+
+        <p>
+            Choose your favourite food and enjoy!
+        </p>
+
+    </section>
+
+
+
+    
+
+    <section class="product-section">
+
+        <h2 class="category-title">
+            🍔 <span>Burgers</span>
+        </h2>
+
+
+        <div class="product-container">
+
+
+            
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Classic Cheese Burger</h3>
+
+                    <p>Fresh burger with cheese and vegetables.</p>
+
+                    <p class="price">₹149</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Classic Cheese Burger',149)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="window.location.href='buy.html'">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Chicken Burger</h3>
+
+                    <p>Juicy chicken burger with fresh toppings.</p>
+
+                    <p class="price">₹179</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Chicken Burger',179)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Chicken Burger',179)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Double Patty Burger</h3>
+
+                    <p>Double patty burger loaded with cheese.</p>
+
+                    <p class="price">₹219</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Double Patty Burger',219)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Double Patty Burger',219)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Crispy Burger</h3>
+
+                    <p>Crispy and crunchy burger with special sauce.</p>
+
+                    <p class="price">₹169</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Crispy Burger',169)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Crispy Burger',169)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="product-section">
+
+        <h2 class="category-title">
+            🍕 <span>Pizzas</span>
+        </h2>
+
+
+        <div class="product-container">
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Margherita Pizza</h3>
+
+                    <p>Classic pizza with cheese and tomato.</p>
+
+                    <p class="price">₹199</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Margherita Pizza',199)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Margherita Pizza',199)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Cheese Burst Pizza</h3>
+
+                    <p>Extra cheesy pizza for cheese lovers.</p>
+
+                    <p class="price">₹299</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Cheese Burst Pizza',299)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Cheese Burst Pizza',299)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+alt="Farmhouse Pizza">
+                <div class="product-info">
+
+                    <h3>Farmhouse Pizza</h3>
+
+                    <p>Pizza loaded with fresh vegetables.</p>
+
+                    <p class="price">₹279</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Farmhouse Pizza',279)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Farmhouse Pizza',279)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>BBQ Chicken Pizza</h3>
+
+                    <p>Chicken pizza with delicious BBQ sauce.</p>
+
+                    <p class="price">₹329</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('BBQ Chicken Pizza',329)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('BBQ Chicken Pizza',329)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+   
+    <section class="product-section">
+
+        <h2 class="category-title">
+            🥤 <span>Beverages</span>
+        </h2>
+
+
+        <div class="product-container">
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Fresh Orange Juice</h3>
+
+                    <p>Fresh and refreshing orange juice.</p>
+
+                    <p class="price">₹99</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Fresh Orange Juice',99)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Fresh Orange Juice',99)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Cold Coffee</h3>
+
+                    <p>Chilled creamy coffee.</p>
+
+                    <p class="price">₹129</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Cold Coffee',129)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Cold Coffee',129)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Chocolate Shake</h3>
+
+                    <p>Rich and creamy chocolate shake.</p>
+
+                    <p class="price">₹149</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Chocolate Shake',149)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Chocolate Shake',149)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Lemon Mojito</h3>
+
+                    <p>Refreshing lemon and mint drink.</p>
+
+                    <p class="price">₹119</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Lemon Mojito',119)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Lemon Mojito',119)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    
+    <section class="product-section">
+
+        <h2 class="category-title">
+            🌮 <span>Tacos</span>
+        </h2>
+
+
+        <div class="product-container">
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Crispy Taco</h3>
+
+                    <p>Crispy taco with fresh fillings.</p>
+
+                    <p class="price">₹129</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Crispy Taco',129)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Crispy Taco',129)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Chicken Taco</h3>
+
+                    <p>Soft taco filled with spicy chicken.</p>
+
+                    <p class="price">₹159</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Chicken Taco',159)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Chicken Taco',159)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Cheese Taco</h3>
+
+                    <p>Taco loaded with delicious cheese.</p>
+
+                    <p class="price">₹139</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Cheese Taco',139)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Cheese Taco',139)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Mexican Taco</h3>
+
+                    <p>Spicy Mexican style taco.</p>
+
+                    <p class="price">₹169</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Mexican Taco',169)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Mexican Taco',169)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    
+
+    <section class="product-section">
+
+        <h2 class="category-title">
+            🥪 <span>Sandwiches</span>
+        </h2>
+
+
+        <div class="product-container">
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Grilled Cheese Sandwich</h3>
+
+                    <p>Grilled sandwich with melted cheese.</p>
+
+                    <p class="price">₹129</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Grilled Cheese Sandwich',129)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Grilled Cheese Sandwich',129)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+              <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80"
+alt="Veg Sandwich">
+                <div class="product-info">
+
+                    <h3>Veg Sandwich</h3>
+
+                    <p>Fresh vegetables with tasty sauce.</p>
+
+                    <p class="price">₹109</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Veg Sandwich',109)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Veg Sandwich',109)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Chicken Sandwich</h3>
+
+                    <p>Chicken sandwich with fresh vegetables.</p>
+
+                    <p class="price">₹159</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Chicken Sandwich',159)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Chicken Sandwich',159)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1481070414801-51fd732d7184?auto=format&fit=crop&w=600&q=80">
+
+                <div class="product-info">
+
+                    <h3>Club Sandwich</h3>
+
+                    <p>Classic club sandwich with delicious fillings.</p>
+
+                    <p class="price">₹179</p>
+
+                    <div class="buttons">
+
+                        <button class="cart-btn"
+                        onclick="addToCart('Club Sandwich',179)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-btn"
+                        onclick="buyNow('Club Sandwich',179)">
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+  
+
+    <div class="view-cart">
+
+        <a href="cart.html">
+            <i class="fa-solid fa-cart-shopping"></i>
+            View Cart
+        </a>
+
+    </div>
+
+
+
+   
+    <footer>
+
+        <h2>Foodie</h2>
+
+        <p>
+            Delicious food, happy moments.
+        </p>
+
+        <p>
+            © 2026 Foodie. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    
+
+    <script>
+
+        /* Add product to cart */
+
+        function addToCart(name, price) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert(name + " added to cart!");
+
+        }
+
+
+        /* Buy Now */
+        function buyNow(name, price) {
+
+    localStorage.setItem("buyNow", JSON.stringify({
+        name: name,
+        price: price
+    }));
+
+    window.location.href = "buy.html";
+}
+
+       </script>
+
+
+</body>
+</html>

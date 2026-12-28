@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #333;
+        }
+
+        header {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6633;
+        }
+
+        .logo span {
+            color: #333;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #555;
+        }
+
+        .back:hover {
+            color: #ff6633;
+        }
+
+        .main {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        h1 span {
+            color: #ff6633;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff6633;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff6633;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e95425;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #ff6633;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #d9534f;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 0 5%;
+            }
+
+            .box {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍴 <span>Foodie</span></div>
+        <a href="index.html" class="back">← Back to Home</a>
+    </header>
+
+    <main class="main">
+
+        <div class="box">
+
+            <h1>Welcome to <span>Foodie</span></h1>
+
+            <p class="subtitle">
+                Login to continue your foodie journey
+            </p>
+
+            <form id="loginForm">
+
+                <div class="group">
+                    <label>Email</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="group">
+                    <label>Password</label>
+                    <input type="password" id="password"
+                        placeholder="Enter your password" required>
+                </div>
+
+               <button type="button" onclick="window.location.href='profile.html'">
+    Log In →
+</button>
+
+            </form>
+
+            <p class="error" id="error">
+                No account found. Please register first.
+            </p>
+
+            <div class="register">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit",
+            function(event) {
+
+                event.preventDefault();
+
+                let email = document.getElementById("email").value;
+                let password = document.getElementById("password").value;
+
+                let user = JSON.parse(localStorage.getItem("foodieUser"));
+
+                if (user && user.email == email && user.password == password) {
+                    window.location.href = "profile.html";
+                } else {
+                    document.getElementById("error").style.display = "block";
+                }
+            });
+    </script>
+
+</body>
+</html>

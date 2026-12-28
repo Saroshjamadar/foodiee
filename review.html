@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Write a Review - Foodie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #fffaf5;
+            color: #333;
+        }
+        /* Header */
+        header {
+            background-color: white;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6633;
+        }
+        .logo span {
+            color: #333;
+        }
+        .back-btn {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+        }
+        .back-btn:hover {
+            color: #ff6633;
+        }
+        /* Main section */
+        .review-section {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .review-box {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+        .review-box h1 {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .review-box h1 span {
+            color: #ff6633;
+        }
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ff6633;
+        }
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+        /* Stars */
+        .stars {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .star {
+            font-size: 30px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .star:hover {
+            transform: scale(1.1);
+        }
+        .star.active {
+            color: #ffb000;
+        }
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background-color: #ff6633;
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .submit-btn:hover {
+            background-color: #e95425;
+        }
+        /* Message */
+        #message {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #eaf8ed;
+            color: #218838;
+            font-size: 14px;
+        }
+        /* Mobile */
+        @media (max-width: 600px) {
+            header {
+                padding: 0 5%;
+            }
+            .review-box {
+                padding: 25px 20px;
+            }
+            .review-section {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            🍴 <span>Foodie</span>
+        </div>
+        <a href="index.html" class="back-btn">
+            ← Back to Home
+        </a>
+    </header>
+    <!-- Review Section -->
+    <section class="review-section">
+        <div class="review-box">
+            <h1>Write a <span>Review</span></h1>
+            <p class="subtitle">
+                We would love to know about your Foodie experience ❤️
+            </p>
+            <form id="reviewForm">
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="name">
+                        Your Name
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+                <!-- Rating -->
+                <div class="form-group">
+                    <label>
+                        Your Rating
+                    </label>
+                    <div class="stars">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                <!-- Review -->
+                <div class="form-group">
+                    <label for="review">
+                        Your Review
+                    </label>
+                    <textarea
+                        id="review"
+                        placeholder="Tell us about your food..."
+                        required
+                    ></textarea>
+                </div>
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Submit Review →
+                </button>
+            </form>
+            <div id="message">
+                Thank you for your review! ❤️
+            </div>
+        </div>
+    </section>
+    <script>
+        // Selecting all stars
+        const stars = document.querySelectorAll(".star");
+        let selectedRating = 0;
+        // Star rating
+        stars.forEach(function(star) {
+            star.addEventListener("click", function() {
+                selectedRating = this.getAttribute("data-rating");
+                stars.forEach(function(item) {
+                    item.classList.remove("active");
+                });
+                for (let i = 0; i < selectedRating; i++) {
+                    stars[i].classList.add("active");
+                }
+            });
+        });
+        // Form submit
+        document.getElementById("reviewForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let name = document.getElementById("name").value;
+            let review = document.getElementById("review").value;
+            // Check rating
+            if (selectedRating == 0) {
+                alert("Please select a rating.");
+                return;
+            }
+            // Show success message
+            document.getElementById("message").style.display = "block";
+            // Clear form
+            document.getElementById("reviewForm").reset();
+            stars.forEach(function(star) {
+                star.classList.remove("active");
+            });
+            selectedRating = 0;
+            console.log("Customer Name:", name);
+            console.log("Rating:", selectedRating);
+            console.log("Review:", review);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Buy Now</title>
+
+    
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #333;
+        }
+
+
+        
+
+        header {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            font-size: 28px;
+            color: #ff6b35;
+        }
+
+        .logo h2 {
+            color: #333;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons a {
+            color: #333;
+            font-size: 19px;
+            text-decoration: none;
+        }
+
+        .nav-icons a:hover {
+            color: #ff6b35;
+        }
+
+
+        
+
+        .buy-section {
+            min-height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 7%;
+        }
+
+        .buy-box {
+            width: 750px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+        }
+
+        .buy-box h1 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .buy-box h1 span {
+            color: #ff6b35;
+        }
+
+        .product-details {
+            text-align: center;
+        }
+
+        .product-details i {
+            font-size: 70px;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .product-details h2 {
+            margin-bottom: 10px;
+        }
+
+        .product-details p {
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #ff6b35 !important;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+
+        
+
+        .order-details {
+            border-top: 1px solid #ddd;
+            margin-top: 25px;
+            padding-top: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+
+
+        
+
+        .order-btn {
+            width: 100%;
+            border: none;
+            background: #ff6b35;
+            color: white;
+            padding: 15px;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .order-btn:hover {
+            background: #e85a25;
+        }
+
+
+    
+
+        .success {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .success i {
+            font-size: 70px;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .success h1 {
+            margin-bottom: 15px;
+        }
+
+        .success p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+        }
+
+
+        
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer h2 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #ccc;
+        }
+
+
+
+
+        @media (max-width: 600px) {
+
+            nav {
+                display: none;
+            }
+
+            .buy-section {
+                padding: 30px 5%;
+            }
+
+            .buy-box {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+
+    <header>
+
+        <div class="logo">
+
+            <span>
+                <i class="fa-solid fa-utensils"></i>
+            </span>
+
+            <h2>Foodie</h2>
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="products.html">Products</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+
+        <div class="nav-icons">
+
+            <a href="#">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-heart"></i>
+            </a>
+
+            <a href="cart.html">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    
+
+    <section class="buy-section">
+
+        <div class="buy-box">
+
+
+            <!-- Product Details -->
+
+            <div id="productBox">
+
+                <h1>
+                    Buy <span>Now</span>
+                </h1>
+
+
+                <div class="product-details">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    <h2 id="productName">
+                        Product
+                    </h2>
+
+                    <p>
+                        Your selected delicious food
+                    </p>
+
+                    <p class="price" id="productPrice">
+                        ₹0
+                    </p>
+
+                </div>
+
+
+                
+
+                <div class="order-details">
+
+                    <div class="detail-row">
+
+                        <span>Product</span>
+
+                        <span id="name">
+                            -
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Quantity</span>
+
+                        <span>1</span>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Price</span>
+
+                        <span id="price">
+                            ₹0
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-row total">
+
+                        <span>Total</span>
+
+                        <span id="total">
+                            ₹0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button class="order-btn"
+                onclick="placeOrder()">
+
+                    Place Order
+                    <i class="fa-solid fa-check"></i>
+
+                </button>
+
+            </div>
+
+
+
+            
+
+            <div class="success" id="successBox">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h1>
+                    ORDER DONE!
+                </h1>
+
+                <p>
+                    Your order has been placed successfully.
+                </p>
+
+                <p>
+                    Thank you for ordering from Foodie ❤️
+                </p>
+
+                <a href="index.html" class="home-btn">
+                    Back to Home
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    
+
+    <footer>
+
+        <h2>Foodie</h2>
+
+        <p>
+            Delicious food, happy moments.
+        </p>
+
+        <p>
+            © 2026 Foodie. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+
+
+    <script>
+
+        /* Get product from Products page */
+
+        let product =
+            JSON.parse(localStorage.getItem("buyNow"));
+
+
+        if (product) {
+
+            document.getElementById("productName").innerText
+                = product.name;
+
+            document.getElementById("productPrice").innerText
+                = "₹" + product.price;
+
+            document.getElementById("name").innerText
+                = product.name;
+
+            document.getElementById("price").innerText
+                = "₹" + product.price;
+
+            document.getElementById("total").innerText
+                = "₹" + product.price;
+
+        }
+
+
+        
+
+        function placeOrder() {
+
+            document.getElementById("productBox")
+                .style.display = "none";
+
+            document.getElementById("successBox")
+                .style.display = "block";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
+```

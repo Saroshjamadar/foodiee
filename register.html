@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #333;
+        }
+
+        header {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6633;
+        }
+
+        .logo span {
+            color: #333;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #555;
+        }
+
+        .back:hover {
+            color: #ff6633;
+        }
+
+        .main {
+            display: flex;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 650px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        h1 span {
+            color: #ff6633;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full {
+            grid-column: 1 / 3;
+        }
+
+        .group {
+            margin-bottom: 5px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #ff6633;
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .gender {
+            display: flex;
+            gap: 10px;
+        }
+
+        .gender label {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            width: 50%;
+            text-align: center;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .gender input {
+            width: auto;
+        }
+
+        .avatar-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .avatars {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #fff0e8;
+            border: 2px solid transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .avatar.selected {
+            border-color: #ff6633;
+            background-color: #ffe0d1;
+        }
+
+        .avatar.hidden {
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff6633;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e95425;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .login a {
+            color: #ff6633;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width:600px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+            .box {
+                padding: 25px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍴 <span>Foodie</span></div>
+        <a href="index.html" class="back">← Back to Home</a>
+    </header>
+
+    <main class="main">
+
+        <div class="box">
+
+            <h1>Create <span>Account</span></h1>
+
+            <p class="subtitle">
+                Join the Foodie family today
+            </p>
+
+            <form id="registerForm">
+
+                <div class="grid">
+
+                    <div class="group">
+                        <label>Name</label>
+                        <input type="text" id="name"
+                            placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="group">
+                        <label>Email</label>
+                        <input type="email" id="email"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="group">
+                        <label>Phone No.</label>
+                        <input type="tel" id="phone"
+                            placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="group">
+                        <label>Location</label>
+                        <input type="text" id="location"
+                            placeholder="Enter your location" required>
+                    </div>
+
+                    <div class="group full">
+
+                        <label>Gender</label>
+
+                        <div class="gender">
+
+                            <label>
+                                <input type="radio"
+                                    name="gender"
+                                    value="Male"
+                                    onclick="changeAvatar('Male')">
+                                Male
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                    name="gender"
+                                    value="Female"
+                                    onclick="changeAvatar('Female')">
+                                Female
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="group full">
+
+                        <div class="avatar-title">
+                            Choose Your Foodie Avatar
+                        </div>
+
+                        <div class="avatars">
+
+                            <div class="avatar male"
+                                onclick="selectAvatar(this)">
+                                👨‍🍳
+                            </div>
+
+                            <div class="avatar male"
+                                onclick="selectAvatar(this)">
+                                👨‍🍔
+                            </div>
+
+                            <div class="avatar male"
+                                onclick="selectAvatar(this)">
+                                🧑‍🍳
+                            </div>
+
+                            <div class="avatar female"
+                                onclick="selectAvatar(this)">
+                                👩‍🍳
+                            </div>
+
+                            <div class="avatar female"
+                                onclick="selectAvatar(this)">
+                                👩‍🍔
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="group full">
+
+                        <label>Address</label>
+
+                        <textarea id="address"
+                            placeholder="Enter your full address"
+                            required></textarea>
+
+                    </div>
+
+                    <div class="group">
+                        <label>Password</label>
+
+                        <input type="password" id="password"
+                            placeholder="Create password" required>
+                    </div>
+
+                    <div class="group">
+                        <label>Confirm Password</label>
+
+                        <input type="password" id="confirmPassword"
+                            placeholder="Confirm password" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Register →
+                </button>
+
+            </form>
+
+            <div class="login">
+                Already have an account?
+                <a href="login.html">Log In</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        let selectedAvatar = "";
+        let selectedGender = "";
+
+        function changeAvatar(gender) {
+
+            selectedGender = gender;
+
+            document.querySelectorAll(".avatar").forEach(function(avatar) {
+                avatar.classList.remove("hidden");
+                avatar.classList.remove("selected");
+            });
+
+            if (gender == "Male") {
+
+                document.querySelectorAll(".female").forEach(function(avatar) {
+                    avatar.classList.add("hidden");
+                });
+
+                selectedAvatar = "👨‍🍳";
+
+            } else {
+
+                document.querySelectorAll(".male").forEach(function(avatar) {
+                    avatar.classList.add("hidden");
+                });
+
+                selectedAvatar = "👩‍🍳";
+            }
+        }
+
+        function selectAvatar(avatar) {
+
+            document.querySelectorAll(".avatar").forEach(function(item) {
+                item.classList.remove("selected");
+            });
+
+            avatar.classList.add("selected");
+
+            selectedAvatar = avatar.innerText.trim();
+        }
+
+        document.getElementById("registerForm").addEventListener("submit",
+            function(event) {
+
+                event.preventDefault();
+
+                let password =
+                    document.getElementById("password").value;
+
+                let confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                if (selectedGender == "") {
+                    alert("Please select your gender.");
+                    return;
+                }
+
+                if (selectedAvatar == "") {
+                    alert("Please select an avatar.");
+                    return;
+                }
+
+                if (password != confirmPassword) {
+                    alert("Passwords do not match.");
+                    return;
+                }
+
+                let user = {
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    phone: document.getElementById("phone").value,
+                    location: document.getElementById("location").value,
+                    gender: selectedGender,
+                    avatar: selectedAvatar,
+                    address: document.getElementById("address").value,
+                    password: password
+                };
+
+                localStorage.setItem("foodieUser",
+                    JSON.stringify(user));
+
+                alert("Registration successful!");
+
+                window.location.href = "profile.html";
+            });
+
+    </script>
+
+</body>
+</html>
